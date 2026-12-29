@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BookStore Web
 
-## Getting Started
+`Microservices771` içindeki **BookStoreAPI** servisi için geliştirilmiş, Docker düzeninin dışında çalışan **Next.js (JavaScript / App Router / Tailwind CSS)** web uygulaması.
 
-First, run the development server:
+## Özellikler
+
+- **Tam CRUD:** Kitap listeleme (`GET`), tekil detay doğrulama (`GET /{id}`), yeni kitap ekleme (`POST`), düzenleme (`PUT`) ve onaylı silme (`DELETE`).
+- **Arama, Filtreleme ve Sıralama:** Kitap adı, yazar, kategori veya ObjectId ile canlı arama; kategori bazlı filtreleme; başlık veya menüden çoklu sıralama ve anlık katalog özeti.
+- **CORS'suz Gateway Proxy:** Next.js Route Handler katmanı (`/api/books`, `/api/books/[id]`, `/api/health`) üzerinden Ocelot Gateway (`http://localhost:5000`) ile haberleşir; ObjectId format ve alan doğrulamasını sunucu tarafında da yapar.
+- **Yumuşak Pastel Gündüz / Gece Teması:** Sistem temasını takip eden, FOUC önlemeli ve düşük göz yorgunluğuna sahip pastel aydınlık/karanlık geçişli arayüz.
+
+## Çalıştırma
+
+1. Arka uç servislerinin (`Microservices771`) Docker üzerinde çalıştığından emin olun (`http://localhost:5000`).
+2. Gerekirse `.env.local` içindeki `GATEWAY_URL` adresini güncelleyin (varsayılan: `http://localhost:5000`).
+3. Uygulamayı başlatın:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tarayıcıda `http://localhost:3000` adresini açın.
